@@ -1,5 +1,17 @@
 # Maestro Editor
 
+> ### 👉 ¿Venís a instalar el agente de video para ChatGPT (Codex)?
+> 1. Arriba de esta página, botón verde **Code → Download ZIP**. Descomprimilo en una carpeta fija (ej. `Documentos\Maestro-Editor`). Se baja todo el repositorio: el agente usa varias de estas carpetas.
+> 2. Abrí la carpeta **`codex`**, escribí `powershell` en la barra de direcciones del Explorador y pegá:
+>    `powershell -ExecutionPolicy Bypass -File instalar.ps1`
+> 3. Cuando diga **TODO LISTO**, abrí la carpeta `codex` en Codex (chatgpt.com/codex).
+>
+> **Guía completa paso a paso:** [codex/README.md](codex/README.md) · **Video de muestra:** [codex/video-de-muestra.mp4](codex/video-de-muestra.mp4)
+>
+> No hace falta mirar el resto de las carpetas: el agente las usa solo.
+
+---
+
 Agente de edición de video y diseño gráfico para **Claude Code** (Windows 10/11). Trae los estilos de edición y diseño de Value Labs ya probados en reels reales:
 
 - **Subtítulos de 4 capas:** voz palabra por palabra, golpe detrás de la persona, cursiva en neón y reglas de combinación tipográfica.
