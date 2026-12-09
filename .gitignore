@@ -5,3 +5,8 @@ instalar-log.txt
 .venv/
 venv/
 *.zip
+codex/herramientas/whisper/modelos/
+cuadros/
+pruebas/
+biblioteca-sintetica/
+codex/proyectos/

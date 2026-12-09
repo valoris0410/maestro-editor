@@ -22,7 +22,17 @@ Agente de edición de video y diseño gráfico para **Claude Code** (Windows 10/
 | `instalar.ps1` + `configurar.py` | El instalador automático. |
 | `INSTALAR.md` | El detalle de qué instala y qué queda a mano. |
 
-## Instalar
+## ¿Usás ChatGPT (Codex) en vez de Claude Code?
+
+Abrí la carpeta **[`codex/`](codex/)**: tiene el agente para **Codex**, con instalador propio y su guía. Ahí está todo:
+- generar videos desde cero (guion con storytelling, voz, personaje 3D animado, subtítulos y sonido);
+- editar videos grabados;
+- aprender estilos nuevos;
+- las páginas gratis para voz, imágenes y video con IA.
+
+Mirá el [video de muestra](codex/video-de-muestra.mp4) y seguí los pasos de [`codex/README.md`](codex/README.md).
+
+## Instalar (Claude Code)
 
 1. Clonalo en una carpeta fija:
    ```

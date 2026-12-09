@@ -1,0 +1,21 @@
+{
+  "nombre": "Ejemplo estilo personaje IA",
+  "voz": "es-AR-TomasNeural:+6%",
+  "reemplazos": {},
+  "cola": 0.7,
+  "escenas": [
+    {"imagen": "escena-1.png", "foco": [30, 52], "ambiente": "lluvia"},
+    {"imagen": "escena-2.png", "desde": "Cero", "foco": [48, 45], "ambiente": "papeles",
+     "tinte": {"color": "#ff1830", "late": true}, "entrada": {"color": "#ff2a3a", "sacudon": true, "fuerza": 0.55}},
+    {"imagen": "escena-3.png", "desde": "No es", "foco": [48, 44], "ambiente": "espiral",
+     "tinte": {"color": "#ffb347"}, "entrada": {"color": "#ffd27a", "fuerza": 0.8}},
+    {"imagen": "escena-4.png", "desde": "Con", "foco": [68, 46], "ambiente": "bokeh", "entrada": {"color": "#fff6e0", "fuerza": 0.9}},
+    {"imagen": "escena-5.png", "desde": "Value", "foco": [50, 42], "ambiente": "destellos", "entrada": {"color": "#ffffff", "zoom": true, "fuerza": 0.6}}
+  ],
+  "claves": {
+    "#ff6b78": ["nadie", "cero", "mensajes"],
+    "#ffd36b": ["estrategia"],
+    "#3ddc84": ["metodo", "claro", "llegar", "solos"]
+  },
+  "cierre": {"marca": ["VALUE", "LABS"], "desde": "Value", "cta": "AGENDÁ TU LLAMADA →", "cta_desde": "Agendá", "acento": "#3ddc84"}
+}

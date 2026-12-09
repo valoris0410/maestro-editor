@@ -401,6 +401,29 @@ Reglas: una función por efecto · los que rodean la cabeza ocupan el espacio de
 
 ---
 
+### Escenas gráficas animadas sin persona (agregado el 26-11-2026)
+Sirven para videos explicativos narrados por una voz en off, donde la imagen es la explicación. Hay dos estilos probados:
+- **Interfaz plana (HUD):**
+  - fondo azul marino con grilla tenue y 5 colores neón, uno por capítulo;
+  - un esqueleto fijo: chip de capítulo arriba a la izquierda, marca arriba a la derecha, título con una palabra en color, escena al centro y subtítulo abajo;
+  - una barra de progreso disfrazada del tema del video (por ejemplo, una línea de tiempo de editor que se pinta);
+  - se hace 100 % con código (HTML + GSAP).
+- **Ilustrado 2.5D:**
+  - degradés suaves, luz interior y sin contornos;
+  - el color del fondo indica la escala: afuera, adentro, molecular;
+  - las transiciones son zooms de cámara continuos entre escalas;
+  - las imágenes se generan con IA con un estilo fijo y se animan en HTML; las acciones van con image-to-video.
+
+Reglas:
+1. La imagen muestra exactamente lo que dice la voz en ese segundo. Cada sustantivo clave aparece o se marca cuando se nombra, con un rótulo en pastilla, un recuadro o un cambio de color.
+2. Un objeto protagonista por escena, centrado, ocupando del 40 al 60 % del cuadro.
+3. Nunca un cuadro quieto: deriva de cámara, brillo que late o partículas.
+4. Las ideas cambian con un cambio de escala o de color de fondo, no con efectos de transición.
+5. Una metáfora concreta por idea abstracta (por ejemplo, receptor = cerradura, nivel = tubo que se llena).
+6. Cierre de 3 a 4 s: producto o CTA, logo de IG grande al centro y fundido a negro.
+
+Subtítulo "explicador": sans redonda arriba al centro. Lo dicho pasa a blanco y lo que viene queda en gris al 50 %. La palabra clave lleva un recuadro de selección azul con manijas, como en Figma. Es solo para estos videos: con persona a cámara se usa el sistema de 4 capas.
+
 ## 14. Diseño de carruseles y piezas gráficas
 
 - Formato 1080×1350. Escala tipográfica: 32 / 43 / 57 / 76 / 101 px. VOZ 38 px (mínimo 28), GOLPE y ACENTO 101 px, DATO 260 px, etiqueta 24 px. Máximo 3 niveles por slide y 1-4 palabras de acento.
@@ -423,6 +446,14 @@ Reglas: una función por efecto · los que rodean la cabeza ocupan el espacio de
 - Revisar cada slide al 25 % de su tamaño: la jerarquía tiene que seguir leyéndose.
 
 ---
+
+### Carrusel educativo en video (agregado el 02-12-2026; detalle en la guía 09, sección I)
+- **Cada lámina es un MP4 de 6 s en loop**, con una sola cosa animada: un escaneo, un nodo que avanza, un camino que se recorre, un contador o un reel propio reproduciéndose con sus vistas.
+- **Fondos alternados oscuro/claro lámina por lámina** y un solo color de acento.
+- **Dupla tipográfica:** kicker en serif itálica ("Paso 1", "Ejemplo") y título en sans negra en mayúsculas, con la segunda línea en el acento.
+- **Pie:** @cuenta y puntos de paginación dibujados en la lámina.
+- **Ideas abstractas dibujadas con trazo fino** y texto borroso como teaser.
+- **Cierre:** un contador que sube y un mockup del lead magnet con "Comentá 'PALABRA'".
 
 ## 15. Flujo de trabajo completo, paso a paso
 
