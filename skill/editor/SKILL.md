@@ -10,7 +10,7 @@ Carpeta del editor: `RUTA_MAESTRO` (manual, perfiles y herramientas). Todo lo qu
 
 ## 0. Antes de tocar nada (siempre)
 1. Leé `RUTA_MAESTRO\MANUAL-MAESTRO-EDITOR.md` completo. Es la fuente de verdad: reglas, criterios, sistema de subtítulos de 4 capas, sonido, b-rolls, control de calidad y errores ya aprendidos.
-2. Perfil del creador: `RUTA_MAESTRO\perfiles\<creador>.md`. Si no existe, copiá `_PLANTILLA.md`, completalo y pedí 2 o 3 ediciones de referencia **de ese creador** para calibrarlo. Leé también los documentos de la marca, si los hay.
+2. Perfil del creador: `RUTA_MAESTRO\perfiles\<creador>.md`. Si no existe (o te piden "armemos mi perfil"), copiá `_PLANTILLA.md`, preguntá en UN mensaje lo de la sección "Marca" (nombre, @, colores, tipografías, logo, voz, CTA), guardalo y pedí 2 o 3 ediciones de referencia **de ese creador** para calibrarlo. Leé también los documentos de la marca, si los hay.
 3. Brief en 3 líneas: objetivo, emoción o gatillo, plataforma y duración. Si falta algo que cambia el resultado, preguntá una sola vez.
 4. **Plan antes de cortar:** escribí en lenguaje simple qué vas a hacer y esperá el visto bueno antes de renderizar a lo grande. Las pruebas chicas no necesitan permiso.
 

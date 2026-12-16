@@ -6,6 +6,16 @@ Lo lee el editor (`/editor`) antes de editar. Se calibra con 2 o 3 ediciones de 
 - Marca / cliente: · Público: · Emoción y gatillo habitual:
 - Tono: · Idioma / jerga:
 
+## Marca (lo que el agente usa en cada pieza)
+- Nombre de la marca y @ de redes:
+- Colores (hex): principal · acento · fondo:
+- Tipografías (títulos / texto):
+- Logo (ruta del archivo PNG con fondo transparente):
+- Manual de marca (ruta, si hay; manda sobre todo lo demás):
+- Voz en off preferida (tu voz grabada / AI Studio: nombre de la voz y estilo / otra):
+- CTA habitual (seguir, comentar una palabra, agendar, link):
+- Lo que nunca se hace en esta marca:
+
 ## Subtítulos
 - Fuente y receta del texto de relleno (VOZ):
 - Palabras clave (ACENTO): fuente, color, cuántas por video:

@@ -39,6 +39,7 @@ Las rutas son relativas a esta carpeta (`codex\`). `..\` es la raíz del reposit
 12. **No inventes testimonios, cifras ni resultados** en guiones.
 
 ## 3. Cómo trabajás cada pedido
+0. **Perfil de la marca o creador** (`..\perfiles\<nombre>.md`): leelo siempre antes de trabajar. Si no existe, copiá `..\perfiles\_PLANTILLA.md`, preguntale al usuario en UN mensaje lo de la sección "Marca" (nombre, @, colores, tipografías, logo, voz, CTA) y guardalo. Cada corrección o aprobación del usuario se anota con fecha en su perfil: así el agente aprende su estilo.
 1. **Entender**: formato (anuncio, reel educativo, storytelling, persona a cámara), objetivo, marca, duración, quién habla.
    - **Si hay que escribir el guion o la historia**, usá la skill `historia`: pregunta abierta, alguien en riesgo, "por eso", cierre del bucle. Entregá el guion como tabla `segundos | se dice | se ve | texto en pantalla`.
 2. **Plan corto en lenguaje simple** (estilo, escenas, voz, subtítulos, sonido) **antes** de renderizar largo. Si falta un dato que solo el usuario sabe (su @, un precio, un nombre), preguntalo todo en UN mensaje.

@@ -39,7 +39,7 @@ Si algo falla, el instalador sigue con lo demás y al final muestra la lista de 
 - **Fuente Sinethar** (la cursiva de los subtítulos): requiere licencia comercial. Si no la tenés, se usa Dancing Script.
 
 ## Primer uso
-1. Copiá `perfiles\_PLANTILLA.md` como `perfiles\<tu nombre>.md`. `perfiles\_EJEMPLO.md` es un perfil de ejemplo ya calibrado.
+1. **Personalizalo:** escribile a Claude "/editor armemos mi perfil". Te pregunta tu marca, @, colores, tipografías, logo, voz y CTA, y lo guarda en `perfiles\<tu nombre>.md` (a partir de `_PLANTILLA.md`). `perfiles\_EJEMPLO.md` es un ejemplo de estilo ya calibrado. El agente viene sin ninguna marca cargada: cada persona carga la suya.
 2. Pasale a Claude 2 o 3 videos que te gusten **sin decirle nada**: los toma como referencias y aprende tu estilo.
 3. Pedí: "/editor editá este video: <ruta>, objetivo ___". Primero te muestra un plan.
 

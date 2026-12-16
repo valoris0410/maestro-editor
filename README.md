@@ -25,6 +25,9 @@ Agente de edición de video y diseño gráfico para **Claude Code** (Windows 10/
 - **Qué páginas externas usar** (voces, imágenes, video IA, música, sonidos, b-rolls) y con qué licencia.
 - **Control de calidad y errores que no se deben repetir.**
 
+## Es tu agente: personalizalo
+Viene **sin ninguna marca cargada**: trae la habilidad (editar, diseñar, generar video, saber qué herramientas usar), no los datos de nadie. La primera vez, pedile *"armemos mi perfil"*: te pregunta tu marca, @, colores, tipografías, logo, voz y llamado a la acción, y lo guarda en `perfiles/`. Cada corrección que le hagas la anota ahí y aprende tu estilo.
+
 ## Qué hay adentro
 
 | Carpeta o archivo | Qué es |

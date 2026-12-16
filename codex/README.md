@@ -56,6 +56,13 @@ Tiene que generar `estilos\personaje-ia\ejemplo\salida\` con un video.
 
 ---
 
+## Personalizalo con tu marca (la primera vez)
+El agente viene sin ninguna marca cargada. Escribile:
+> Armemos mi perfil.
+
+Te va a preguntar tu marca, tu @, colores, tipografías, logo, la voz que querés y tu llamado a la acción, y lo guarda en `perfiles\<tu nombre>.md`. Desde ahí, cada video sale con tu marca. Cada vez que le corrijas o apruebes algo, lo anota en tu perfil y aprende tu estilo.
+También podés pasarle 2 o 3 videos que te gusten sin decir nada: los toma como referencia de estilo.
+
 ## Cómo pedirle cosas (ejemplos)
 - *"Armame un reel de 25 segundos con el personaje 3D para mi marca [nombre], sobre [tema]. Mis colores son [colores]."*
 - *"Con la skill historia, convertí esta anécdota en un guion de reel de 40 segundos: …"*
