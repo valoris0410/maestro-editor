@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.pyc
+instalar-log.txt
+.venv/
+venv/
+*.zip
+codex/herramientas/whisper/modelos/
+cuadros/
+pruebas/
+biblioteca-sintetica/
+codex/proyectos/
+herramientas/Motor reels narrados/ejemplo/frames/
+herramientas/Motor reels narrados/ejemplo/renders/
+herramientas/Motor reels narrados/ejemplo/stage.html
+__pycache__/

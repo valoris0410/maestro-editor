@@ -1,0 +1,195 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Estilo "personaje IA": imágenes fijas de un personaje 3D (Gemini) + cámara 2.5D, partículas, tintes, destellos, subtítulos y cierre de marca.
+     Todo sale de proyecto.json; este archivo no se edita por proyecto. Render determinista: window.preparar(words, dur, cfg, base) y window.ir(t). -->
+<style>
+@font-face{font-family:M;src:url("../../../herramientas/Tipografia%20audiovisual/fuentes/Montserrat-800.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#v{position:absolute;inset:0;overflow:hidden;font-family:M;color:#fff}
+#capas{position:absolute;inset:0;z-index:0}
+.esc{position:absolute;inset:0;opacity:0}
+.esc img{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+.esc img.fr{-webkit-mask-image:radial-gradient(ellipse 34% 26% at var(--mx) var(--my),#000 55%,transparent 100%)}
+canvas{position:absolute;inset:0}
+#tinte{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,#000a 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#sub{position:absolute;left:70px;right:70px;top:1330px;text-align:center;font-size:66px;line-height:1.12;text-transform:uppercase;text-shadow:0 4px 0 #0008,0 0 28px #000c}
+#sub span{display:inline-block;margin:0 10px}
+#base{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(transparent,#000d 70%);opacity:0}
+#marca{position:absolute;left:0;right:0;top:1250px;text-align:center;opacity:0}
+#marca .n{font-size:110px;letter-spacing:6px;text-shadow:0 0 40px #ffcc6688}
+#cta{position:absolute;left:50%;top:1470px;transform:translateX(-50%);padding:22px 54px;border-radius:60px;font-size:46px;letter-spacing:2px;opacity:0;white-space:nowrap}
+</style></head><body><div id="v">
+<div id="capas"></div>
+<div id="tinte"></div>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="vig"></div>
+<div id="base"></div>
+<div id="marca"><div class="n"></div></div>
+<div id="cta"></div>
+<div id="flash"></div>
+<div id="sub"></div>
+</div>
+<script>
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const hex2rgb = h => { const n = parseInt(h.replace("#", ""), 16); return `${n >> 16 & 255},${n >> 8 & 255},${n & 255}`; };
+let WORDS, DUR, CFG, E = [], S = [], CLAVE = {}, T_MARCA = Infinity, T_CTA = Infinity;
+
+// busca el segundo de la palabra "desde" a partir de un tiempo (prefiere inicio de frase)
+function buscar(palabra, despues) {
+  if (!palabra) return null;
+  const p = palabra.split(/\s+/).map(norm);
+  const coincide = i => p.every((x, k) => WORDS[i + k] && norm(WORDS[i + k].text) === x);
+  let suelta = null;
+  for (let i = 0; i < WORDS.length; i++) {
+    if (WORDS[i].start < despues || !coincide(i)) continue;
+    if (i === 0 || /[.,:;?!]$/.test(WORDS[i - 1].text)) return WORDS[i].start;
+    if (suelta === null) suelta = WORDS[i].start;
+  }
+  return suelta;
+}
+window.preparar = (words, dur, cfg, base) => {
+  WORDS = words; DUR = dur; CFG = cfg; E = cfg.escenas;
+  const capas = document.getElementById("capas");
+  E.forEach((e, i) => {
+    const d = document.createElement("div"); d.className = "esc"; d.id = "e" + i;
+    const [mx, my] = e.foco || [50, 45]; d.style.setProperty("--mx", mx + "%"); d.style.setProperty("--my", my + "%");
+    const src = base + "imagenes/" + e.imagen;
+    d.innerHTML = `<img class="bg" src="${src}"><img class="fr" src="${src}">`; capas.appendChild(d);
+  });
+  // cortes
+  S = [0]; let ult = 0;
+  for (let i = 1; i < E.length; i++) { const t = buscar(E[i].desde, ult + .3); const c = t === null ? ult + (dur - ult) / (E.length - i + 1) : Math.max(0, t - .15); S.push(c); ult = c; }
+  S.push(dur);
+  // palabras clave
+  CLAVE = {}; for (const [col, lista] of Object.entries(cfg.claves || {})) lista.forEach(w => CLAVE[norm(w)] = col);
+  // cierre
+  const c = cfg.cierre || {};
+  const ac = c.acento || "#3ddc84";
+  if (c.marca) {
+    document.querySelector("#marca .n").innerHTML = `${c.marca[0] || ""} <b style="color:${ac}">${c.marca[1] || ""}</b>`;
+    T_MARCA = buscar(c.desde, S[E.length - 1]) ?? (S[E.length - 1] + .8);
+  }
+  if (c.cta) {
+    const cta = document.getElementById("cta"); cta.textContent = c.cta; cta.style.background = ac; cta.style.color = c.cta_texto || "#0b1a10"; cta.style.boxShadow = `0 0 50px ${ac}88`;
+    T_CTA = buscar(c.cta_desde, S[E.length - 1]) ?? (T_MARCA + 1.4);
+  }
+  window.__cortes = S; console.log("cortes", S.map(x => x.toFixed(2)).join(" "), "marca", T_MARCA, "cta", T_CTA);
+  return true;
+};
+
+const ctx = document.getElementById("cv").getContext("2d");
+const AMB = {
+  "polvo-frio": (t, lt) => polvo(t, "170,210,255"),
+  "polvo-calido": (t, lt) => polvo(t, "255,220,150"),
+  "papeles": (t, lt) => {
+    for (let i = 0; i < 16; i++) {
+      const sp = 260 + rnd(i) * 260, x0 = rnd(i + 20) * 1080;
+      const y = -200 + ((lt + rnd(i + 40) * 3) * sp) % 2300, x = x0 + Math.sin(lt * 2.2 + i) * 70;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(lt * (1 + rnd(i + 5) * 3) + i); ctx.scale(1, .45 + .55 * Math.abs(Math.sin(lt * 3 + i)));
+      ctx.fillStyle = "rgba(255,240,235,.92)"; ctx.fillRect(-46, -60, 92, 120);
+      ctx.fillStyle = "rgba(200,60,70,.5)"; for (let l = 0; l < 4; l++) ctx.fillRect(-34, -40 + l * 22, 68 - (l % 2) * 20, 6);
+      ctx.restore();
+    }
+  },
+  "espiral": (t, lt, e) => {
+    const col = e.color_ambiente ? hex2rgb(e.color_ambiente) : "255,225,140";
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 90; i++) {
+      const fase = i / 90, ang = fase * 14 + lt * 3.2, rad = 120 + fase * 360 * eout(clamp(lt / 1.2));
+      const x = 520 + Math.cos(ang) * rad, y = 1500 - fase * 1150 - lt * 40 + Math.sin(ang) * rad * .25;
+      const a = (1 - fase * .6) * clamp(lt / .4), r = 3 + rnd(i) * 5;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  },
+  "destellos": (t, lt) => {
+    polvo(t, "255,220,150", 24);
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 14; i++) {
+      const x = 160 + rnd(i + 70) * 760, y = 180 + rnd(i + 80) * 420, a = Math.max(0, Math.sin(t * 4 + i * 1.7)) * clamp((lt - .3) / .5);
+      ctx.strokeStyle = `rgba(255,240,190,${a})`; ctx.lineWidth = 3; const r = 10 + rnd(i) * 12;
+      ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.moveTo(x, y - r); ctx.lineTo(x, y + r); ctx.stroke();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  },
+  "lluvia": (t, lt) => {
+    ctx.strokeStyle = "rgba(190,210,255,.35)"; ctx.lineWidth = 2;
+    for (let i = 0; i < 120; i++) {
+      const x = (rnd(i) * 1200 - 60 + lt * 80) % 1140, y = (rnd(i + 50) * 1920 + t * (1400 + rnd(i + 9) * 600)) % 2000 - 80;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 10, y + 60); ctx.stroke();
+    }
+  },
+  "bokeh": (t, lt, e) => {
+    const col = e.color_ambiente ? hex2rgb(e.color_ambiente) : "255,210,140";
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 22; i++) {
+      const x = rnd(i) * 1080 + Math.sin(t * .4 + i) * 40, y = rnd(i + 30) * 1920 - t * 12 * rnd(i + 3), r = 30 + rnd(i + 8) * 70;
+      const a = .08 + .1 * Math.sin(t * 1.3 + i) ** 2;
+      const g = ctx.createRadialGradient(x, y, r * .6, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  },
+  "ninguno": () => {}
+};
+function polvo(t, col, n = 46) {
+  for (let i = 0; i < n; i++) {
+    const x = (rnd(i) * 1080 + Math.sin(t * .6 + i) * 30) % 1080, y = (rnd(i + 99) * 1920 - t * (18 + rnd(i + 7) * 30) + 1920 * 4) % 1920;
+    const r = 1.5 + rnd(i + 3) * 3.5, a = .25 + .35 * Math.sin(t * 2 + i) ** 2;
+    ctx.fillStyle = `rgba(${col},${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+}
+
+window.ir = (t) => {
+  const n = E.length, tin = .22;
+  const esc = Math.max(0, S.findIndex((s, i) => i < n && t >= s && t < S[i + 1]));
+  for (let i = 0; i < n; i++) {
+    const el = document.getElementById("e" + i), e = E[i], a = S[i], b = S[i + 1], d = b - a, en = e.entrada || {};
+    let op = t >= a - (i ? tin : 0) && t < b + .25 ? 1 : 0;
+    if (i > 0 && t >= a - tin && t < a) op = clamp((t - (a - tin)) / tin);
+    el.style.opacity = op; el.style.zIndex = i;
+    if (!op) continue;
+    const p = clamp((t - a + tin) / (d + tin));
+    const cam = e.camara || {};
+    const dir = cam.dir ?? (i % 2 ? -1 : 1), fuerza = cam.fuerza ?? 1;
+    const sb = 1.06 + .08 * fuerza * ease(p), sf = 1.08 + .16 * fuerza * ease(p);
+    const xb = dir * 18 * fuerza * (p - .5), xf = dir * 46 * fuerza * (p - .5), yf = -22 * fuerza * p;
+    let extra = "";
+    if (en.sacudon) { const sh = clamp(1 - (t - a) / .35); extra = ` translate(${Math.sin(t * 90) * 18 * sh}px,${Math.cos(t * 77) * 14 * sh}px)`; }
+    el.children[0].style.transform = `translate(${xb}px,0) scale(${sb})` + extra;
+    el.children[1].style.transform = `translate(${xf}px,${yf}px) scale(${sf})` + extra;
+    el.style.transform = en.zoom ? `scale(${1 + .25 * (1 - eout(clamp((t - a) / .45)))})` : "";
+  }
+  // tinte de la escena actual
+  const tinte = document.getElementById("tinte"), te = E[esc].tinte;
+  if (te) { tinte.style.background = te.color; const lt = t - S[esc]; tinte.style.opacity = te.late ? (te.fuerza ?? .35) + .25 * Math.abs(Math.sin(lt * 5)) : (te.fuerza ?? .35) * clamp(lt / .8); }
+  else tinte.style.opacity = 0;
+  // destello en cada corte con entrada.color
+  const fl = document.getElementById("flash"); let f = 0;
+  for (let i = 1; i < n; i++) { const en = E[i].entrada; if (!en || !en.color) continue; const k = clamp(1 - Math.abs(t - S[i]) / .18) * (en.fuerza ?? .7); if (k > f) { f = k; fl.style.background = en.color; } }
+  fl.style.opacity = f;
+  // partículas
+  ctx.clearRect(0, 0, 1080, 1920);
+  (AMB[E[esc].ambiente || "ninguno"] || AMB.ninguno)(t, t - S[esc], E[esc]);
+  // cierre
+  const pm = clamp((t - T_MARCA + .1) / .4), pc = clamp((t - T_CTA + .1) / .35);
+  document.getElementById("base").style.opacity = clamp((t - Math.min(T_MARCA, T_CTA) + .4) / .5);
+  const marca = document.getElementById("marca"); marca.style.opacity = pm; marca.style.transform = `translateY(${(1 - eout(pm)) * 40}px) scale(${.9 + .1 * eout(pm)})`;
+  const cta = document.getElementById("cta"); cta.style.opacity = pc; cta.style.transform = `translateX(-50%) scale(${pc ? .85 + .15 * eout(pc) + .03 * Math.sin(t * 6) : .85})`;
+  // subtítulos: grupos de 3, palabra activa en blanco, claves en color; se apagan cuando entra la marca
+  const sub = document.getElementById("sub");
+  const grupos = []; let g = [];
+  WORDS.forEach((w, i) => { g.push(w); if (/[.,:;?!]$/.test(w.text) || g.length >= 3 || i === WORDS.length - 1) { grupos.push(g); g = []; } });
+  let actual = null; for (const gr of grupos) if (gr[0].start - .05 <= t) actual = gr;
+  if (actual && t > actual[actual.length - 1].end + .6) actual = null;
+  if (t >= Math.min(T_MARCA, T_CTA) - .1) actual = null;
+  sub.innerHTML = actual ? actual.map(w => { const on = w.start <= t; const c = on ? (CLAVE[norm(w.text)] || "#fff") : "#ffffff55"; const k = on ? eout(clamp((t - w.start) / .12)) : 0; return `<span style="color:${c};transform:scale(${.92 + .08 * k}) translateY(${(1 - k) * 8}px)">${w.text.replace(/[.,:;]$/, "")}</span>`; }).join(" ") : "";
+  return true;
+};
+</script></body></html>
